@@ -54,6 +54,11 @@ export const profile = {
       icon: "researchgate",
       href: "https://www.researchgate.net/profile/Gazi-Shaharabi-Anwar-Tuhin",
     },
+    {
+      label: "ORCiD",
+      icon: "orcid",
+      href: "https://orcid.org/0009-0000-7030-9482",
+    },
     { label: "Website", icon: "website", href: "https://www.stuhin.tech" },
   ] as const,
   stats: [
@@ -70,7 +75,7 @@ export const education = [
     degree: "BSc. Engineering in Computer Science and Engineering (CSE)",
     school: "International Islamic University Chittagong (IIUC)",
     period: "Jan 2023 – Dec 2026",
-    result: "Current CGPA 3.32 (out of 4.00)",
+    result: "CGPA 3.32 (out of 4.00)",
   },
   {
     degree: "Higher Secondary Certificate (HSC) — Science",
@@ -87,10 +92,7 @@ export const education = [
 ];
 
 // ---------------- Publications (separate from projects!) ----------------
-// `link` verified Nov 2026: no public repo / Xplore URL found yet for either paper.
-// When you get the IEEE Xplore / DOI link, add it here as:
-//   link: "https://ieeexplore.ieee.org/document/XXXXXXX",
-// and the "Read paper ↗" button appears automatically.
+// DOI links open the publisher's record for each paper.
 export const publications = [
   {
     title: "LMFNet: A Lightweight Multimodal Fusion Network for Early Chronic Disease Detection on Edge Devices",
@@ -98,7 +100,7 @@ export const publications = [
     status: "Published",
     date: "2026",
     tags: ["Multimodal Fusion", "Edge AI", "Healthcare"],
-    link: undefined as string | undefined,
+    link: "https://doi.org/10.1109/qpain69676.2026.11546626",
   },
   {
     title: "KG-Sepsis: Knowledge-Guided Temporal Graph Neural Networks for Early Sepsis Prediction in ICU",
@@ -106,7 +108,7 @@ export const publications = [
     status: "Published",
     date: "2026",
     tags: ["Graph Neural Networks", "Temporal Modelling", "Healthcare"],
-    link: undefined as string | undefined,
+    link: "https://doi.org/10.1109/qpain69676.2026.11546025",
   },
   {
     title: "Reliable Dengue Screening with Confidence-Based Referral from Routine Blood Tests",

@@ -13,6 +13,7 @@ import {
 import {
   SiGithub,
   SiGooglescholar,
+  SiOrcid,
   SiResearchgate,
 } from "react-icons/si";
 
@@ -23,6 +24,7 @@ const socialIcons = {
   linkedin: FaLinkedin,
   facebook: FaFacebook,
   scholar: SiGooglescholar,
+  orcid: SiOrcid,
   researchgate: SiResearchgate,
   website: FaGlobe,
 };
@@ -88,7 +90,7 @@ export default function Contact() {
           )}
         </form>
 
-        <ul className="glass h-fit space-y-3 p-6 sm:p-8">
+        <ul className="glass h-fit space-y-1 p-6 sm:p-8">
           {profile.socials.map((s) => {
             const Icon = socialIcons[s.icon];
             return (

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import BackToTop from "@/components/BackToTop";
+import Chatbot from "@/components/Chatbot";
+import CursorBackground from "@/components/CursorBackground";
 
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap" });
@@ -30,7 +33,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <div className="mesh" aria-hidden="true" />
+        <CursorBackground />
         {children}
+        <BackToTop />
+        <Chatbot />
       </body>
     </html>
   );

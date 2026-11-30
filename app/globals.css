@@ -63,6 +63,15 @@ body {
 .mesh::before { top: -20vmax; left: -15vmax; background: radial-gradient(circle, #8b5cf6, transparent 65%); }
 .mesh::after { bottom: -25vmax; right: -15vmax; background: radial-gradient(circle, #22d3ee, transparent 65%); animation-delay: -12s; }
 @keyframes drift { to { transform: translate3d(12vmax, 8vmax, 0) scale(1.15); } }
+.cursor-glow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--cursor-opacity, 0);
+  background: radial-gradient(34rem circle at var(--cursor-x, 50%) var(--cursor-y, 50%), var(--accent-soft), transparent 70%);
+  transition: opacity .35s ease;
+}
 
 /* Liquid glass card — now theme-aware */
 .glass {
@@ -98,5 +107,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .mesh::before, .mesh::after { animation: none; }
+  .cursor-glow { display: none; }
   .glass, body { transition: none; }
 }

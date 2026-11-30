@@ -9,7 +9,7 @@ export default function Credentials() {
   return (
     <Section id="credentials" title="Certifications & achievements">
       <div className="grid gap-4 lg:grid-cols-2">
-        <motion.ul variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-80px" }} className="space-y-3">
+        <motion.ul variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} className="space-y-3">
           {certifications.map((c) => (
             <motion.li key={c} variants={rise} className="glass glass-hover p-5">
               <span aria-hidden="true" className="tx-accent mr-2">🏅</span>{c}
@@ -17,7 +17,7 @@ export default function Credentials() {
           ))}
         </motion.ul>
 
-        <motion.ul variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-80px" }} className="space-y-3">
+        <motion.ul variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} className="space-y-3">
           {achievements.map((a) => (
             <motion.li key={a.title + a.detail} variants={rise} className="glass glass-hover p-5">
               <span className="font-display font-semibold">🏆 {a.title}</span>

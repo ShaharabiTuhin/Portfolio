@@ -8,7 +8,7 @@
 export const profile = {
   name: "Gazi Shaharabi Anwar Tuhin",
   shortName: "Shaharabi Tuhin",
-  titles: ["Computer Engineer", "AI & ML Researcher", "UI/UX Designer"],
+  titles: ["Computer Engineer", "AI & ML Researcher", "IT Expert", "Software Developer", "Product Designer"],
   tagline: "Building AI systems that go from research paper to working product.",
   about:
     "I'm interested in AI engineering and machine learning research, with three published papers and more research in progress. I've built and led several AI projects — from a healthcare chatbot to edge-device diagnostic tools — and I enjoy turning research ideas into working systems. Experienced in leading teams & managing projects end to end.",
@@ -24,6 +24,7 @@ export const profile = {
   socials: [
     { label: "GitHub", icon: "github", href: "https://github.com/ShaharabiTuhin" },
     { label: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/in/gazi-shaharabi-anwar-tuhin" },
+    { label: "Facebook", icon: "facebook", href: "https://www.facebook.com/Shaharabi.Tuhin.official" },
     { label: "Google Scholar", icon: "scholar", href: "https://scholar.google.com/citations?user=u1M6FsgAAAAJ" },
     { label: "ResearchGate", icon: "researchgate", href: "https://www.researchgate.net/profile/Gazi-Shaharabi-Anwar-Tuhin" },
     { label: "Website", icon: "website", href: "https://www.stuhin.tech" },
@@ -66,7 +67,7 @@ export const education = [
 export const publications = [
   {
     title: "LMFNet: A Lightweight Multimodal Fusion Network for Early Chronic Disease Detection on Edge Devices",
-    venue: "IEEE QPAIN 2026",
+    venue: "IEEE International Conference on Quantum Photonics, Artificial Intelligence, and Networking (QPAIN 2026)",
     status: "Published",
     date: "2026",
     tags: ["Multimodal Fusion", "Edge AI", "Healthcare"],
@@ -74,7 +75,7 @@ export const publications = [
   },
   {
     title: "KG-Sepsis: Knowledge-Guided Temporal Graph Neural Networks for Early Sepsis Prediction in ICU",
-    venue: "IEEE QPAIN 2026",
+    venue: "IEEE International Conference on Quantum Photonics, Artificial Intelligence, and Networking (QPAIN 2026)",
     status: "Published",
     date: "2026",
     tags: ["Graph Neural Networks", "Temporal Modelling", "Healthcare"],
@@ -90,7 +91,7 @@ export const publications = [
   },
   {
     title: "Attention- and Spline-Augmented Ordinal Deep Learning for Automatic Kellgren–Lawrence Grading of Knee Osteoarthritis",
-    venue: "2026 IEEE International Conference on Computer and Information Technology",
+    venue: "29th IEEE International Conference on Computer and Information Technology (IEEE ICCIT 2026)",
     status: "Scheduled",
     date: "20 December 2026",
     tags: ["Deep Learning", "Medical Imaging", "Osteoarthritis"],
@@ -98,7 +99,7 @@ export const publications = [
   },
   {
     title: "Service-Deficit-Guided PPO for Fair and Explainable 5G Radio Resource Allocation",
-    venue: "2026 IEEE International Conference on Computer and Information Technology",
+    venue: "29th IEEE International Conference on Computer and Information Technology (IEEE ICCIT 2026)",
     status: "Scheduled",
     date: "20 December 2026",
     tags: ["Reinforcement Learning", "5G", "Explainable AI"],
@@ -106,7 +107,7 @@ export const publications = [
   },
   {
     title: "Reduced Wearable Protocols for Parkinson’s Disease Classification Under Site Shift: A Participant-Disjoint Evaluation of WearGait-PD",
-    venue: "2026 IEEE International Conference on Computer and Information Technology",
+    venue: "29th IEEE International Conference on Computer and Information Technology (IEEE ICCIT 2026)",
     status: "Scheduled",
     date: "20 December 2026",
     tags: ["Parkinson’s Disease", "Wearables", "Machine Learning"],
@@ -273,12 +274,12 @@ export const experience = [
 // ---------------- Leadership (old site showed only 4 of 11) ----------------
 export const leadership = [
   { org: "IEEE Computational Intelligence Society, IIUC Student Branch Chapter", role: "Founding Chairperson", date: "Jul 2026 – Present" },
-  { org: "IIUC Cyber Security Club", role: "Public Relation Secretary", date: "Jun 2026 – Present" },
   { org: "IEEE Computer Society, IIUC Student Branch Chapter", role: "Vice-Chairperson (Technical)", date: "Sep 2024 – Present", note: "Decision-making responsibilities and leading my team. Previously General Secretary." },
   { org: "IEEE IIUC Student Branch", role: "Vice-Chairperson (Admin)", date: "Nov 2024 – Present" },
-  { org: "IIUC Developers & Entrepreneurs Society (IIUC DES)", role: "Operation and Organising Secretary", date: "Dec 2025 – Present" },
   { org: "Hult Prize at IIUC", role: "Head of IT & Media", date: "Jul 2025 – Present" },
   { org: "IEEE Computer Society Bangladesh Chapter Secretariat", role: "Research Team Coordinator", date: "Jun 2025 – Jan 2026" },
+  { org: "IIUC Developers & Entrepreneurs Society (IIUC DES)", role: "Operation and Organising Secretary", date: "Dec 2025 – Present" },
+  { org: "IIUC Cyber Security Club", role: "Public Relation Secretary", date: "Jun 2026 – Present" },
   { org: "IIUC Competitive Programming Society (IIUC CPS)", role: "Creative & UI/UX Designer", date: "Feb 2024 – Present" },
   { org: "IEEE Robotics and Automation Society, IIUC Student Branch Chapter", role: "Assistant Graphics Designer", date: "Aug 2023 – Aug 2024" },
   { org: "Bangladesh National Cadet Corps (BNCC)", role: "Cadet", date: "Jul 2019 – Aug 2021", note: "Two years of military training, including a flotilla camping exercise." },

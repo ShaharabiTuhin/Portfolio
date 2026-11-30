@@ -63,6 +63,16 @@ body {
 .mesh::before { top: -20vmax; left: -15vmax; background: radial-gradient(circle, #8b5cf6, transparent 65%); }
 .mesh::after { bottom: -25vmax; right: -15vmax; background: radial-gradient(circle, #22d3ee, transparent 65%); animation-delay: -12s; }
 @keyframes drift { to { transform: translate3d(12vmax, 8vmax, 0) scale(1.15); } }
+.floating-controls {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .75rem;
+}
 .cursor-glow {
   position: fixed;
   inset: 0;
@@ -82,14 +92,54 @@ body {
   box-shadow: var(--shadow);
   transition: border-color .3s, transform .3s, background-color .35s ease;
 }
+.glass.primary-nav {
+  position: fixed;
+}
+.glass.assistant-toggle {
+  background-color: var(--accent);
+  color: #fff;
+}
+.dark .glass.assistant-toggle {
+  color: #09090b;
+}
 @supports (backdrop-filter: blur(12px)) or (-webkit-backdrop-filter: blur(12px)) {
   .glass { -webkit-backdrop-filter: blur(12px) saturate(160%); backdrop-filter: blur(12px) saturate(160%); }
+}
+.glass.chat-panel {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: calc(max(1.25rem, env(safe-area-inset-bottom)) + 8rem);
+  width: min(24rem, calc(100vw - 2.5rem));
+  height: min(34rem, calc(100dvh - 14.25rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
 }
 .glass-hover:hover { border-color: var(--border-strong); }
 
 /* Chip / tag */
 .chip { border: 1px solid var(--border); background: var(--chip-bg); color: var(--text); border-radius: 999px; padding: .25rem .75rem; font-size: .875rem; }
 .chip-sm { font-size: .75rem; color: var(--muted); }
+.publication-venue {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  border-radius: .875rem;
+  background: var(--accent-soft);
+}
+.paper-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: .4rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  padding: .55rem 1rem;
+  color: var(--accent);
+  font-weight: 600;
+  transition: filter .2s, opacity .2s;
+}
+.paper-link:not(:disabled):hover { filter: brightness(1.15); }
+.paper-link:disabled { cursor: not-allowed; opacity: .65; }
 
 /* Form field */
 .field { margin-top: .25rem; width: 100%; border-radius: .75rem; border: 1px solid var(--border); background: var(--field-bg); color: var(--text); padding: .75rem 1rem; }

@@ -5,6 +5,7 @@ import Reveal from "./Reveal";
 import { profile } from "@/lib/data";
 import {
   FaEnvelope,
+  FaFacebook,
   FaGlobe,
   FaLinkedin,
   FaLocationDot,
@@ -20,6 +21,7 @@ type Status = "idle" | "sending" | "ok" | "error";
 const socialIcons = {
   github: SiGithub,
   linkedin: FaLinkedin,
+  facebook: FaFacebook,
   scholar: SiGooglescholar,
   researchgate: SiResearchgate,
   website: FaGlobe,

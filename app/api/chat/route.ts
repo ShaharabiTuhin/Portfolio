@@ -1,5 +1,18 @@
 import { NextResponse } from "next/server";
-import { education, profile, skillGroups } from "@/lib/data";
+import {
+  achievements,
+  certifications,
+  coreCompetencies,
+  education,
+  experience,
+  leadership,
+  moreProjects,
+  profile,
+  projects,
+  publications,
+  references,
+  skillGroups,
+} from "@/lib/data";
 
 export const runtime = "nodejs";
 
@@ -23,13 +36,18 @@ function isChatMessage(value: unknown): value is ChatMessage {
 }
 
 const portfolioContext = JSON.stringify({
-  name: profile.name,
-  titles: profile.titles,
-  tagline: profile.tagline,
-  about: profile.about,
-  location: profile.location,
+  profile,
   education,
-  skills: skillGroups.map(({ title, items }) => ({ title, items })),
+  publications,
+  projects,
+  additionalProjects: moreProjects,
+  skillGroups,
+  coreCompetencies,
+  experience,
+  leadership,
+  certifications,
+  achievements,
+  references,
 });
 
 export async function POST(request: Request) {
@@ -78,7 +96,7 @@ export async function POST(request: Request) {
         body: JSON.stringify({
           system_instruction: {
             parts: [{
-              text: `You are a concise, friendly assistant for this personal portfolio. Answer questions about the owner's background and portfolio using only this verified context: ${portfolioContext}. If a detail is missing, say you don't know and suggest contacting the owner through the Contact section. Do not invent experience, qualifications, or project details.`,
+              text: `You are a helpful, friendly assistant for Gazi Shaharabi Anwar Tuhin's portfolio. Answer questions about him using the complete verified public profile and portfolio data below. Use all relevant details to answer naturally, including education, research, publications, projects, technical skills, experience, leadership, awards, certifications, and public contact links. If a question asks for a detail not present in the data, be clear that it is not listed and do not guess or invent personal facts. For private or sensitive details that are not published, politely decline and offer the public contact information when appropriate. Verified portfolio data: ${portfolioContext}`,
             }],
           },
           contents,

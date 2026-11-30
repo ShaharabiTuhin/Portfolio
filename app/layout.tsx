@@ -35,8 +35,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div className="mesh" aria-hidden="true" />
         <CursorBackground />
         {children}
-        <BackToTop />
-        <Chatbot />
+        <div className="floating-controls">
+          <BackToTop />
+          <Chatbot />
+        </div>
       </body>
     </html>
   );

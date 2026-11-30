@@ -71,7 +71,7 @@ export default function Hero() {
               className="aspect-[3/4] w-full rounded-[1rem] object-cover object-top"
             />
             <figcaption className="tx-3 px-2 py-2 text-center text-xs">
-              IEEE conference, 2026 · Vice Chairperson, IEEE CS IIUC
+              IEEE conference, 2026 · Chairperson, IEEE CIS IIUC SBC
             </figcaption>
           </motion.figure>
         </div>

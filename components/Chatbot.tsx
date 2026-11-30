@@ -61,7 +61,7 @@ export default function Chatbot() {
         <section
           role="dialog"
           aria-labelledby="chatbot-title"
-          className="glass fixed bottom-24 right-5 z-50 flex h-[min(34rem,calc(100dvh-8rem))] w-[min(24rem,calc(100vw-2.5rem))] flex-col overflow-hidden"
+          className="chat-panel glass fixed z-50 flex flex-col overflow-hidden"
         >
           <header className="flex items-center justify-between border-b border-[var(--border)] p-4">
             <div>
@@ -119,7 +119,7 @@ export default function Chatbot() {
         onClick={() => setOpen((current) => !current)}
         aria-label={open ? "Close portfolio assistant" : "Open portfolio assistant"}
         aria-expanded={open}
-        className="glass fixed bottom-6 right-5 z-50 grid size-14 place-items-center rounded-full border-[var(--border-strong)] bg-[var(--accent)] text-white shadow-xl transition hover:scale-105 dark:text-zinc-950"
+        className="assistant-toggle glass grid size-14 place-items-center rounded-full border-[var(--border-strong)] shadow-xl transition hover:scale-105"
       >
         {open ? <FiX aria-hidden="true" className="size-6" /> : <FiMessageCircle aria-hidden="true" className="size-6" />}
       </button>

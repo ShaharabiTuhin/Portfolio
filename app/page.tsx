@@ -19,7 +19,7 @@ export default function Page() {
       </a>
 
       {/* Responsive nav: scrollable row on phones, centred pill on desktop */}
-      <nav aria-label="Primary" className="glass fixed left-1/2 top-3 z-50 flex max-w-[96vw] -translate-x-1/2 items-center gap-2 px-3 py-2 sm:top-4 sm:px-5">
+      <nav aria-label="Primary" className="primary-nav glass fixed left-1/2 top-3 z-50 flex max-w-[96vw] -translate-x-1/2 items-center gap-2 px-3 py-2 sm:top-4 sm:px-5">
         <ul className="flex gap-3 overflow-x-auto whitespace-nowrap text-xs sm:gap-5 sm:text-sm [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {links.map((l) => (
             <li key={l}>

@@ -3,8 +3,27 @@ import { useState } from "react";
 import Section from "./Section";
 import Reveal from "./Reveal";
 import { profile } from "@/lib/data";
+import {
+  FaEnvelope,
+  FaGlobe,
+  FaLinkedin,
+  FaLocationDot,
+} from "react-icons/fa6";
+import {
+  SiGithub,
+  SiGooglescholar,
+  SiResearchgate,
+} from "react-icons/si";
 
 type Status = "idle" | "sending" | "ok" | "error";
+
+const socialIcons = {
+  github: SiGithub,
+  linkedin: FaLinkedin,
+  scholar: SiGooglescholar,
+  researchgate: SiResearchgate,
+  website: FaGlobe,
+};
 
 export default function Contact() {
   const [status, setStatus] = useState<Status>("idle");
@@ -56,11 +75,27 @@ export default function Contact() {
         </form>
 
         <ul className="glass h-fit space-y-3 p-6 sm:p-8">
-          {profile.socials.map((s) => (
-            <li key={s.label}><a className="hover:text-[var(--accent)]" href={s.href} target="_blank" rel="noreferrer">{s.label}</a></li>
-          ))}
-          <li><a className="hover:text-[var(--accent)]" href={`mailto:${profile.email}`}>{profile.email}</a></li>
-          <li className="tx-3 text-sm">{profile.location}</li>
+          {profile.socials.map((s) => {
+            const Icon = socialIcons[s.icon];
+            return (
+              <li key={s.label}>
+                <a className="flex min-h-11 items-center gap-3 hover:text-[var(--accent)]" href={s.href} target="_blank" rel="noreferrer">
+                  <Icon aria-hidden="true" className="tx-accent size-5 shrink-0" />
+                  <span>{s.label}</span>
+                </a>
+              </li>
+            );
+          })}
+          <li>
+            <a className="flex min-h-11 items-center gap-3 hover:text-[var(--accent)]" href={`mailto:${profile.email}`}>
+              <FaEnvelope aria-hidden="true" className="tx-accent size-5 shrink-0" />
+              <span>{profile.email}</span>
+            </a>
+          </li>
+          <li className="tx-3 flex items-center gap-3 text-sm">
+            <FaLocationDot aria-hidden="true" className="tx-accent size-5 shrink-0" />
+            <span>{profile.location}</span>
+          </li>
         </ul>
       </Reveal>
     </Section>

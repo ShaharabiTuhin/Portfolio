@@ -22,6 +22,7 @@ export default function Projects() {
               <span className="chip w-fit text-xs font-medium" style={{ background: "var(--accent-soft)" }}>
                 📄 {p.status} · {p.venue}
               </span>
+              <p className="tx-3 mt-2 text-sm">{p.date}</p>
               <h3 className="mt-3 font-display text-lg font-semibold leading-snug sm:text-xl">{p.title}</h3>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {p.tags.map((t) => <li key={t} className="chip chip-sm">{t}</li>)}
@@ -36,7 +37,7 @@ export default function Projects() {
         ))}
       </div>
 
-      <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-80px" }} className="grid gap-4 sm:grid-cols-2">
+      <motion.div variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} className="grid gap-4 sm:grid-cols-2">
         {projects.map((p) => (
           <motion.article key={p.name} variants={rise} whileHover={{ y: -6 }} onMouseMove={spotlight} className="glass glass-hover spot flex flex-col p-6 sm:p-7">
             <p className="tx-accent text-sm font-medium">{p.period}</p>
@@ -59,7 +60,7 @@ export default function Projects() {
       </motion.div>
 
       <h3 className="mb-6 mt-14 font-display text-2xl font-bold">More projects</h3>
-      <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-80px" }} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <motion.div variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {moreProjects.map((p) => (
           <motion.article key={p.name} variants={rise} whileHover={{ y: -4 }} className="glass glass-hover flex flex-col p-5 sm:p-6">
             <h4 className="font-display text-lg font-semibold leading-snug">{p.name}</h4>

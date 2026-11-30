@@ -2,13 +2,14 @@ import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Education from "@/components/Education";
 import Skills from "@/components/Skills";
+import Publications from "@/components/Publications";
 import Projects from "@/components/Projects";
 import Experience from "@/components/Experience";
 import Credentials from "@/components/Credentials";
 import Contact from "@/components/Contact";
 import ThemeToggle from "@/components/ThemeToggle";
 
-const links = ["about", "education", "skills", "projects", "experience", "credentials", "contact"];
+const links = ["about", "education", "skills", "publications", "projects", "experience", "credentials", "contact"];
 
 export default function Page() {
   return (
@@ -35,6 +36,7 @@ export default function Page() {
         <About />
         <Education />
         <Skills />
+        <Publications />
         <Projects />
         <Experience />
         <Credentials />

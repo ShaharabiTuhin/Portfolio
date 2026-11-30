@@ -1,9 +1,17 @@
 "use client";
 import { motion } from "framer-motion";
 import Section from "./Section";
-import Reveal from "./Reveal";
 import { stagger, rise } from "./Reveal";
-import { projects, publications, moreProjects, profile } from "@/lib/data";
+import { projects, moreProjects, profile } from "@/lib/data";
+import { FaArrowUpRightFromSquare, FaCode } from "react-icons/fa6";
+
+type Project = {
+  name: string;
+  period?: string;
+  desc: string;
+  tags: string[];
+  links: { label: string; href: string }[];
+};
 
 function spotlight(e: React.MouseEvent<HTMLElement>) {
   const r = e.currentTarget.getBoundingClientRect();
@@ -11,70 +19,71 @@ function spotlight(e: React.MouseEvent<HTMLElement>) {
   e.currentTarget.style.setProperty("--y", `${e.clientY - r.top}px`);
 }
 
-export default function Projects() {
+function ProjectCard({ project }: { project: Project }) {
+  const codeHref = project.links.find((link) => link.label.toLowerCase() === "code")?.href;
+  const liveHref = project.links.find((link) => /live/i.test(link.label))?.href;
+
   return (
-    <Section id="projects" title="Research & projects">
-      {/* Publications first — for an AI researcher this IS the headline */}
-      <div className="mb-10 grid gap-4 md:grid-cols-2">
-        {publications.map((p) => (
-          <Reveal key={p.title}>
-            <article className="glass h-full p-6 sm:p-7" style={{ borderColor: "var(--border-strong)" }}>
-              <span className="chip w-fit text-xs font-medium" style={{ background: "var(--accent-soft)" }}>
-                📄 {p.status} · {p.venue}
-              </span>
-              <p className="tx-3 mt-2 text-sm">{p.date}</p>
-              <h3 className="mt-3 font-display text-lg font-semibold leading-snug sm:text-xl">{p.title}</h3>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {p.tags.map((t) => <li key={t} className="chip chip-sm">{t}</li>)}
-              </ul>
-              {p.link && (
-                <a href={p.link} target="_blank" rel="noreferrer" className="tx-accent mt-4 inline-block font-medium hover:underline">
-                  Read paper ↗
-                </a>
-              )}
-            </article>
-          </Reveal>
-        ))}
+    <motion.article
+      variants={rise}
+      whileHover={{ y: -5 }}
+      onMouseMove={spotlight}
+      className="glass glass-hover spot flex flex-col p-6 sm:p-7"
+    >
+      {project.period && <p className="tx-accent text-sm font-medium">{project.period}</p>}
+      <h3 className="mt-1 font-display text-xl font-semibold sm:text-2xl">{project.name}</h3>
+      <p className="tx-2 mt-2 flex-1">{project.desc}</p>
+      <ul className="mt-5 flex flex-wrap gap-2">
+        {project.tags.map((tag) => <li key={tag} className="chip chip-sm">{tag}</li>)}
+      </ul>
+      <div className="mt-5 flex flex-wrap gap-3 border-t pt-4" style={{ borderColor: "var(--border)" }}>
+        <ProjectButton href={codeHref} label="Code" icon="code" />
+        <ProjectButton href={liveHref} label="Live" icon="live" />
       </div>
+    </motion.article>
+  );
+}
 
-      <motion.div variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} className="grid gap-4 sm:grid-cols-2">
-        {projects.map((p) => (
-          <motion.article key={p.name} variants={rise} whileHover={{ y: -6 }} onMouseMove={spotlight} className="glass glass-hover spot flex flex-col p-6 sm:p-7">
-            <p className="tx-accent text-sm font-medium">{p.period}</p>
-            <h3 className="mt-1 font-display text-xl font-semibold sm:text-2xl">{p.name}</h3>
-            <p className="tx-2 mt-2 flex-1">{p.desc}</p>
-            <ul className="mt-5 flex flex-wrap gap-2">
-              {p.tags.map((t) => <li key={t} className="chip chip-sm">{t}</li>)}
-            </ul>
-            {p.links && p.links.length > 0 && (
-              <div className="mt-5 flex flex-wrap gap-4 border-t pt-4" style={{ borderColor: "var(--border)" }}>
-                {p.links.map((l) => (
-                  <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="tx-accent font-medium hover:underline">
-                    {l.label} ↗
-                  </a>
-                ))}
-              </div>
-            )}
-          </motion.article>
-        ))}
-      </motion.div>
+function ProjectButton({ href, label, icon }: { href?: string; label: string; icon: "code" | "live" }) {
+  const Icon = icon === "code" ? FaCode : FaArrowUpRightFromSquare;
+  const className = "inline-flex min-h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium transition";
 
-      <h3 className="mb-6 mt-14 font-display text-2xl font-bold">More projects</h3>
-      <motion.div variants={stagger} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {moreProjects.map((p) => (
-          <motion.article key={p.name} variants={rise} whileHover={{ y: -4 }} className="glass glass-hover flex flex-col p-5 sm:p-6">
-            <h4 className="font-display text-lg font-semibold leading-snug">{p.name}</h4>
-            <p className="tx-2 mt-2 flex-1 text-sm">{p.desc}</p>
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {p.tags.map((t) => <li key={t} className="chip chip-sm">{t}</li>)}
-            </ul>
-            <div className="mt-4 flex flex-wrap gap-4 border-t pt-3" style={{ borderColor: "var(--border)" }}>
-              {p.links.map((l) => (
-                <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="tx-accent text-sm font-medium hover:underline">{l.label} ↗</a>
-              ))}
-            </div>
-          </motion.article>
-        ))}
+  if (!href) {
+    return (
+      <span aria-disabled="true" title={`${label} link coming soon`} className={`${className} tx-3 opacity-60`}>
+        <Icon aria-hidden="true" className="size-3.5" />
+        {label}
+      </span>
+    );
+  }
+
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className={`${className} tx-accent hover:border-[var(--border-strong)] hover:bg-[var(--accent-soft)]`}
+    >
+      <Icon aria-hidden="true" className="size-3.5" />
+      {label}
+      <span className="sr-only">(opens in a new tab)</span>
+    </a>
+  );
+}
+
+export default function Projects() {
+  const allProjects: Project[] = [...projects, ...moreProjects];
+
+  return (
+    <Section id="projects" title="Projects">
+      <motion.div
+        variants={stagger}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-80px" }}
+        className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+      >
+        {allProjects.map((project) => <ProjectCard key={project.name} project={project} />)}
       </motion.div>
 
       <p className="tx-3 mt-8 text-sm">

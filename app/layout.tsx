@@ -8,7 +8,7 @@ const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", 
 export const metadata: Metadata = {
   title: "Gazi Shaharabi Anwar Tuhin | Computer Engineer & AI Researcher",
   description:
-    "Portfolio of Gazi Shaharabi Anwar Tuhin: AI/ML research (2 papers at IEEE QPAIN 2026), full-stack, UI/UX and student leadership at IIUC, Chattogram.",
+    "Portfolio of Gazi Shaharabi Anwar Tuhin: AI/ML research, published and upcoming papers, software projects, UI/UX, and student leadership at IIUC, Chattogram.",
   metadataBase: new URL("https://www.stuhin.tech"),
   openGraph: {
     title: "Gazi Shaharabi Anwar Tuhin",

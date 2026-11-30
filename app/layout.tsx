@@ -7,13 +7,27 @@ const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", 
 
 export const metadata: Metadata = {
   title: "Gazi Shaharabi Anwar Tuhin | Computer Engineer & AI Researcher",
-  description: "Portfolio of Gazi Shaharabi Anwar Tuhin: AI/ML research, IEEE QPAIN 2026 papers, full-stack and UI/UX work.",
-  openGraph: { title: "Gazi Shaharabi Anwar Tuhin", description: "Computer Engineer | AI & ML Researcher | UI/UX Designer", type: "website" },
+  description:
+    "Portfolio of Gazi Shaharabi Anwar Tuhin: AI/ML research (2 papers at IEEE QPAIN 2026), full-stack, UI/UX and student leadership at IIUC, Chattogram.",
+  metadataBase: new URL("https://www.stuhin.tech"),
+  openGraph: {
+    title: "Gazi Shaharabi Anwar Tuhin",
+    description: "Computer Engineer | AI & ML Researcher | UI/UX Designer",
+    type: "website",
+    url: "https://www.stuhin.tech",
+  },
 };
+
+// Runs BEFORE first paint: saved choice → else system preference → else dark.
+// This is what stops the white-flash / dark-flash on load.
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;if(d)document.documentElement.classList.add("dark");}catch(e){document.documentElement.classList.add("dark");}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${display.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${sans.variable} ${display.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <div className="mesh" aria-hidden="true" />
         {children}

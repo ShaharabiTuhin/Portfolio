@@ -1,24 +1,25 @@
 "use client";
-import { useRef } from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
 
-export default function Magnetic({ children }: { children: React.ReactNode }) {
+import { useRef, type ReactNode, type MouseEvent } from "react";
+
+export default function Magnetic({ children, className }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const x = useMotionValue(0), y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 220, damping: 18 }), sy = useSpring(y, { stiffness: 220, damping: 18 });
+
+  function move(event: MouseEvent<HTMLDivElement>) {
+    if (!ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    const x = event.clientX - rect.left - rect.width / 2;
+    const y = event.clientY - rect.top - rect.height / 2;
+    ref.current.style.transform = `translate(${x * 0.08}px, ${y * 0.08}px)`;
+  }
+
+  function reset() {
+    if (ref.current) ref.current.style.transform = "translate(0, 0)";
+  }
+
   return (
-    <motion.div
-      ref={ref}
-      style={{ x: sx, y: sy }}
-      className="inline-block"
-      onMouseMove={(e) => {
-        const r = ref.current!.getBoundingClientRect();
-        x.set((e.clientX - r.left - r.width / 2) * 0.3);
-        y.set((e.clientY - r.top - r.height / 2) * 0.3);
-      }}
-      onMouseLeave={() => { x.set(0); y.set(0); }}
-    >
+    <div ref={ref} className={className} onMouseMove={move} onMouseLeave={reset} style={{ transition: "transform 180ms ease" }}>
       {children}
-    </motion.div>
+    </div>
   );
 }

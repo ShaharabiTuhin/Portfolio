@@ -1,13 +1,28 @@
 "use client";
-import { motion, useReducedMotion } from "framer-motion";
 
-export const stagger = { hidden: {}, show: { transition: { staggerChildren: 0.12 } } };
-export const rise = { hidden: { opacity: 0, y: 28, scale: 0.97 }, show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const } } };
+import { motion } from "framer-motion";
+import type { ReactNode } from "react";
 
-export default function Reveal({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  const reduce = useReducedMotion();
+export const rise = {
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0 }
+};
+
+export const stagger = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.08 } }
+};
+
+export default function Reveal({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <motion.div className={className} initial={reduce ? false : { opacity: 0, y: 32 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
+    <motion.div
+      className={className}
+      variants={rise}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.6 }}
+    >
       {children}
     </motion.div>
   );

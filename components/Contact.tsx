@@ -30,6 +30,7 @@ const socialIcons = {
 export default function Contact() {
   const [status, setStatus] = useState<Status>("idle");
   const [mailto, setMailto] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -42,14 +43,25 @@ export default function Contact() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-      if (!res.ok) throw new Error();
+      const result: unknown = await res.json();
+      if (!res.ok) {
+        const message =
+          typeof result === "object" &&
+          result !== null &&
+          "error" in result &&
+          typeof result.error === "string"
+            ? result.error
+            : "The contact server rejected your message.";
+        throw new Error(message);
+      }
       form.reset();
       setStatus("ok");
-    } catch {
+    } catch (reason) {
       // Fallback: never lose the visitor's message — offer it as a pre-filled email.
       const subject = encodeURIComponent(`Portfolio contact from ${data.name ?? "a visitor"}`);
       const body = encodeURIComponent(`${data.message ?? ""}\n\n— ${data.name ?? ""} (${data.email ?? ""})`);
       setMailto(`mailto:${profile.email}?subject=${subject}&body=${body}`);
+      setErrorMessage(reason instanceof Error ? reason.message : "The contact server could not be reached.");
       setStatus("error");
     }
   }
@@ -69,7 +81,7 @@ export default function Contact() {
           </button>
           <p role="status" aria-live="polite" className={status === "error" ? "text-red-500" : "text-emerald-500"}>
             {status === "ok" && "Message sent. I'll reply soon."}
-            {status === "error" && "The form couldn't reach the server right now."}
+            {status === "error" && errorMessage}
           </p>
           {status === "error" && mailto && (
             <a href={mailto} className="btn-primary">Send it by email instead</a>

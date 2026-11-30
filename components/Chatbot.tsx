@@ -15,7 +15,7 @@ const welcomeMessage: Message = {
 
 export default function Chatbot() {
   const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState<Message[]>([welcomeMessage]);
+  const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
@@ -50,6 +50,8 @@ export default function Chatbot() {
       setMessages((current) => [...current, { role: "model", text: result.reply }]);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "The assistant couldn't reply.");
+      setMessages((current) => current.slice(0, -1));
+      setInput(text);
     } finally {
       setSending(false);
     }
@@ -74,6 +76,11 @@ export default function Chatbot() {
           </header>
 
           <div ref={conversationRef} aria-live="polite" className="flex-1 space-y-3 overflow-y-auto p-4">
+            {messages.length === 0 && (
+              <p className="tx-2 w-fit max-w-[88%] rounded-2xl bg-[var(--chip-bg)] px-3 py-2 text-sm leading-relaxed">
+                {welcomeMessage.text}
+              </p>
+            )}
             {messages.map((message, index) => (
               <p
                 key={`${index}-${message.role}`}

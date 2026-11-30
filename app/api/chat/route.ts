@@ -112,7 +112,31 @@ export async function POST(request: Request) {
 
   if (!response.ok) {
     console.error("Gemini returned an error", response.status);
-    return NextResponse.json({ error: "The assistant is temporarily unavailable. Please try again." }, { status: 502 });
+    let providerMessage = "";
+    try {
+      const providerError: unknown = await response.json();
+      if (
+        isRecord(providerError) &&
+        isRecord(providerError.error) &&
+        typeof providerError.error.message === "string"
+      ) {
+        providerMessage = providerError.error.message;
+      }
+    } catch {
+      providerMessage = "";
+    }
+
+    const invalidKey = /api key.*(invalid|not valid)|invalid.*api key/i.test(providerMessage);
+    const error = invalidKey || response.status === 401 || response.status === 403
+      ? "Gemini rejected the API key. Check GEMINI_API_KEY in Vercel, make sure the key is active, then redeploy."
+      : response.status === 404
+        ? "The configured Gemini model was not found. Check GEMINI_MODEL in Vercel or remove it to use the default."
+        : response.status === 429
+          ? "Gemini API quota or rate limit reached. Check your Google AI Studio usage and billing."
+          : response.status === 400
+            ? "Gemini rejected the request. Check the API key and model settings in Vercel, then review the Function Logs."
+            : "Gemini is temporarily unavailable. Please try again shortly.";
+    return NextResponse.json({ error }, { status: 502 });
   }
 
   let result: unknown;

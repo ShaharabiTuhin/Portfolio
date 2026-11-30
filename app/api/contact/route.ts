@@ -17,10 +17,20 @@ export async function POST(req: Request) {
 
   const doc = { name, email, message, createdAt: new Date().toISOString() };
   const hook = process.env.N8N_WEBHOOK_URL;
+  const mongoUri = process.env.MONGODB_URI;
+
+  if (!mongoUri && !hook) {
+    return NextResponse.json(
+      { error: "Contact form is not configured. Add MONGODB_URI or N8N_WEBHOOK_URL in Vercel Environment Variables, then redeploy." },
+      { status: 503 },
+    );
+  }
 
   // Save to MongoDB and trigger the n8n workflow in parallel; succeed if either lands.
   const results = await Promise.allSettled([
-    Promise.resolve().then(() => getClient()).then((c) => c.db().collection("messages").insertOne({ ...doc })),
+    mongoUri
+      ? Promise.resolve().then(() => getClient()).then((c) => c.db().collection("messages").insertOne({ ...doc }))
+      : Promise.reject(new Error("MONGODB_URI not configured")),
     hook
       ? fetch(hook, {
           method: "POST",
@@ -32,8 +42,15 @@ export async function POST(req: Request) {
   ]);
 
   if (results.every((r) => r.status === "rejected")) {
-    console.error("contact failed", results);
-    return NextResponse.json({ error: "Delivery failed" }, { status: 502 });
+    const failed = results.map((result, index) => ({
+      service: index === 0 ? "MongoDB" : "n8n",
+      errorName: result.status === "rejected" && result.reason instanceof Error ? result.reason.name : "UnknownError",
+    }));
+    console.error("Contact message delivery failed", failed);
+    return NextResponse.json(
+      { error: "Message could not be delivered. Check MONGODB_URI, MongoDB Network Access, or N8N_WEBHOOK_URL in Vercel and review the Function Logs." },
+      { status: 502 },
+    );
   }
   return NextResponse.json({ ok: true });
 }

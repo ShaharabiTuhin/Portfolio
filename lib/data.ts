@@ -8,8 +8,15 @@
 export const profile = {
   name: "Gazi Shaharabi Anwar Tuhin",
   shortName: "Shaharabi Tuhin",
-  titles: ["Computer Engineer", "AI & ML Researcher", "IT Expert", "Software Developer", "Product Designer"],
-  tagline: "Building AI systems that go from research paper to working product.",
+  titles: [
+    "Computer Engineer",
+    "AI & ML Researcher",
+    "IT Expert",
+    "Software Developer",
+    "Product Designer",
+  ],
+  tagline:
+    "Building AI systems that go from research paper to working product.",
   about:
     "I'm interested in AI engineering and machine learning research, with three published papers and more research in progress. I've built and led several AI projects — from a healthcare chatbot to edge-device diagnostic tools — and I enjoy turning research ideas into working systems. Experienced in leading teams & managing projects end to end.",
   location: "Agrabad Access Road, Chattogram, Bangladesh",
@@ -22,11 +29,31 @@ export const profile = {
   github: "https://github.com/ShaharabiTuhin",
   resumeUrl: "/resume.pdf",
   socials: [
-    { label: "GitHub", icon: "github", href: "https://github.com/ShaharabiTuhin" },
-    { label: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/in/gazi-shaharabi-anwar-tuhin" },
-    { label: "Facebook", icon: "facebook", href: "https://www.facebook.com/Shaharabi.Tuhin.official" },
-    { label: "Google Scholar", icon: "scholar", href: "https://scholar.google.com/citations?user=u1M6FsgAAAAJ" },
-    { label: "ResearchGate", icon: "researchgate", href: "https://www.researchgate.net/profile/Gazi-Shaharabi-Anwar-Tuhin" },
+    {
+      label: "GitHub",
+      icon: "github",
+      href: "https://github.com/ShaharabiTuhin",
+    },
+    {
+      label: "LinkedIn",
+      icon: "linkedin",
+      href: "https://www.linkedin.com/in/shaharabi/",
+    },
+    {
+      label: "Facebook",
+      icon: "facebook",
+      href: "https://www.facebook.com/Shaharabi.Tuhin.official",
+    },
+    {
+      label: "Google Scholar",
+      icon: "scholar",
+      href: "https://scholar.google.com/citations?user=u1M6FsgAAAAJ",
+    },
+    {
+      label: "ResearchGate",
+      icon: "researchgate",
+      href: "https://www.researchgate.net/profile/Gazi-Shaharabi-Anwar-Tuhin",
+    },
     { label: "Website", icon: "website", href: "https://www.stuhin.tech" },
   ] as const,
   stats: [
@@ -43,19 +70,19 @@ export const education = [
     degree: "BSc. Engineering in Computer Science and Engineering (CSE)",
     school: "International Islamic University Chittagong (IIUC)",
     period: "Jan 2023 – Dec 2026",
-    result: "Current CGPA 3.32",
+    result: "Current CGPA 3.32 (out of 4.00)",
   },
   {
     degree: "Higher Secondary Certificate (HSC) — Science",
     school: "Bangladesh Navy School and College, Chattogram",
     period: "Jun 2019 – Feb 2022",
-    result: "GPA 4.67",
+    result: "GPA 4.67 (out of 5.00)",
   },
   {
     degree: "Secondary School Certificate (Dakhil) — Science",
     school: "Patenga Islamia Fazil (Degree) Madrasah",
     period: "Jan 2010 – Feb 2019",
-    result: "GPA 5.00",
+    result: "GPA 5.00 (out of 5.00)",
   },
 ];
 

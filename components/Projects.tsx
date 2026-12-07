@@ -11,6 +11,7 @@ type Project = {
   desc: string;
   tags: string[];
   links: { label: string; href: string }[];
+  preview?: string;
 };
 
 function spotlight(e: React.MouseEvent<HTMLElement>) {
@@ -30,6 +31,11 @@ function ProjectCard({ project }: { project: Project }) {
       onMouseMove={spotlight}
       className="glass glass-hover spot flex flex-col p-6 sm:p-7"
     >
+      {project.preview && (
+        <a href={liveHref} target="_blank" rel="noreferrer" className="mb-5 block overflow-hidden rounded-xl border" style={{ borderColor: "var(--border)" }} aria-label={`${project.name} live preview`}>
+          <img src={project.preview} alt={`${project.name} — live site preview`} loading="lazy" className="aspect-[16/10] w-full object-cover object-top transition duration-500 hover:scale-[1.03]" />
+        </a>
+      )}
       {project.period && <p className="tx-accent text-sm font-medium">{project.period}</p>}
       <h3 className="mt-1 font-display text-xl font-semibold sm:text-2xl">{project.name}</h3>
       <p className="tx-2 mt-2 flex-1">{project.desc}</p>

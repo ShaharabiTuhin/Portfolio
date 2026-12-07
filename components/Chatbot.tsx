@@ -2,6 +2,35 @@
 
 import { useEffect, useRef, useState } from "react";
 import { FiMessageCircle, FiSend, FiX } from "react-icons/fi";
+import { profile, projects, moreProjects, publications, leadership, skillGroups, education, certifications } from "@/lib/data";
+
+// Lightweight local assistant — no backend. Answers come straight from the
+// same lib/data.ts the site renders, so replies can never drift from the page.
+function localReply(raw: string): string {
+  const q = raw.toLowerCase();
+  const all = [...projects, ...moreProjects];
+  for (const p of all) {
+    const key = p.name.toLowerCase().split("—")[0].split("-")[0].trim();
+    if (key.length > 3 && q.includes(key)) {
+      const live = p.links.find((l) => /live/i.test(l.label))?.href;
+      const code = p.links.find((l) => l.label.toLowerCase() === "code")?.href;
+      return `${p.name}: ${p.desc}${live ? `\nLive: ${live}` : ""}${code ? `\nCode: ${code}` : ""}`;
+    }
+  }
+  if (/techshop|e-?commerce|shop/.test(q)) return `TechShop BD is his full-stack e-commerce build (React, Express, MongoDB, Firebase Auth, Gemini AI PC Builder). Live: https://techshop-psi-wine.vercel.app`;
+  if (/cover|puc|ustc/.test(q)) return `He built two live cover-page generators: PUC Cover (https://puc-cover.vercel.app) and USTC Cover (https://ustccover.vercel.app) — React + Express + MongoDB, with live A4 preview and PDF export.`;
+  if (/project|built|work/.test(q)) return `His featured projects: ${projects.slice(0, 6).map((p) => p.name).join("; ")} — plus ${moreProjects.length} more. Scroll to the Projects section for live previews and links.`;
+  if (/paper|publication|research|ieee xplore|doi/.test(q)) return `He has ${publications.length} papers listed: ${publications.map((p) => `${p.title.split(":")[0]} (${p.venue.includes("QPAIN") ? "IEEE QPAIN 2026" : p.venue.includes("ICCIT") ? "IEEE ICCIT 2026" : p.venue.includes("BECITHCON") ? "IEEE BECITHCON 2026" : "ICEEICT 2027"}, ${p.status})`).join("; ")}.`;
+  if (/skill|tech|stack|language/.test(q)) return `Skill groups on this site: ${skillGroups.map((g) => `${g.title}: ${g.items.slice(0, 5).join(", ")}…`).join(" | ")}`;
+  if (/leader|ieee|chair|club|society/.test(q)) return `Leadership highlights: ${leadership.slice(0, 5).map((l) => `${l.role} — ${l.org}`).join("; ")}.`;
+  if (/education|study|university|cgpa|degree/.test(q)) return education.map((e) => `${e.degree}, ${e.school} (${e.period}, ${e.result})`).join(" ");
+  if (/certif/.test(q)) return `He holds ${certifications.length} certifications, including ${certifications.slice(0, 4).join("; ")} — see the Credentials section for the full list.`;
+  if (/contact|email|hire|reach/.test(q)) return `You can reach ${profile.shortName} at ${profile.email}, or use the contact form at the bottom of this page. LinkedIn: https://www.linkedin.com/in/shaharabi/`;
+  if (/resume|cv/.test(q)) return `His resume is on this site: ${profile.resumeUrl} (the Resume / CV button). It matches his most final CV, December 2026.`;
+  if (/who|about|introduce/.test(q)) return `${profile.name} — ${profile.titles.join(", ")}. ${profile.about}`;
+  if (/hi|hello|hey|salam/.test(q)) return `Hello! Ask me about his projects (try "TechShop" or "cover generator"), research papers, skills, leadership, or how to contact him.`;
+  return `I can answer from his portfolio data — try asking about a project (TechShop, DermaScan, the cover generators), his ${publications.length} research papers, skills, leadership roles, certifications, or contact details. For anything else, email ${profile.email}.`;
+}
 
 type Message = {
   role: "user" | "model";
@@ -39,22 +68,11 @@ export default function Chatbot() {
     setError("");
     setSending(true);
 
-    try {
-      const response = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: nextMessages.slice(-12) }),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "The assistant couldn't reply.");
-      setMessages((current) => [...current, { role: "model", text: result.reply }]);
-    } catch (reason) {
-      setError(reason instanceof Error ? reason.message : "The assistant couldn't reply.");
-      setMessages((current) => current.slice(0, -1));
-      setInput(text);
-    } finally {
+    // Local, instant, backend-free reply.
+    window.setTimeout(() => {
+      setMessages((current) => [...current, { role: "model", text: localReply(text) }]);
       setSending(false);
-    }
+    }, 350);
   }
 
   return (

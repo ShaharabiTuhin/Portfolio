@@ -1,7 +1,7 @@
 // ============================================================
 // lib/data.ts — SINGLE SOURCE OF TRUTH
 // Every piece of text on the site comes from here.
-// Content = 100% of Tuhin_Resume_-_261026.pdf (26 Oct 2026)
+// Content synced with his most final CV (5 Dec 2026) + LinkedIn export
 // Rule: to update the site, edit ONLY this file.
 // ============================================================
 
@@ -11,9 +11,10 @@ export const profile = {
   titles: [
     "Computer Engineer",
     "AI & ML Researcher",
-    "IT Expert",
     "Software Developer",
-    "Product Designer",
+    "Teaching Assistant",
+    "IT Support",
+    "UI/UX & Product Designer",
   ],
   tagline:
     "Building AI systems that go from research paper to working product.",
@@ -23,7 +24,7 @@ export const profile = {
   // Photo: the conference photo you provided (IEEE event, Vice Chairperson badge).
   // File lives at public/profile.webp — replace that file to change the photo.
   photo: "/profile.webp",
-  photoAlt: "Gazi Shaharabi Anwar Tuhin at an IEEE conference, 2026",
+  photoAlt: "Gazi Shaharabi Anwar Tuhin",
   email: "shaharabituhin@gmail.com",
   website: "https://www.stuhin.tech",
   github: "https://github.com/ShaharabiTuhin",
@@ -65,7 +66,7 @@ export const profile = {
     { value: "3", label: "Published papers" },
     { value: "12+", label: "AI & software projects" },
     { value: "11+", label: "Leadership roles" },
-    { value: "10", label: "Certifications" },
+    { value: "17", label: "Certifications" },
   ],
 };
 
@@ -155,11 +156,55 @@ export const publications = [
 // ---------------- Projects (old site had only 4 of 7) ----------------
 export const projects = [
   {
+    name: "TechShop BD — Tech E-commerce",
+    period: "Nov 2026 – Dec 2026",
+    desc: "Full-stack Bangladesh tech shop modelled on Star Tech & Ryans: cart, wishlist, compare, COD checkout, order history, admin dashboard, and a Gemini-powered AI PC Builder validated against live stock and budget.",
+    tags: ["React", "Express", "MongoDB", "Firebase Auth", "Gemini API"],
+    links: [{ label: "Live Demo", href: "https://techshop-psi-wine.vercel.app" }],
+    preview: "https://s0.wp.com/mshots/v1/https%3A%2F%2Ftechshop-psi-wine.vercel.app?w=900",
+  },
+  {
+    name: "PUC Cover Page Generator",
+    period: "2026",
+    desc: "Full-stack cover page generator for Premier University students: 4 cover types, live A4 preview, PDF/JPG export and PDF merge, guest mode, saved covers, and an admin panel — 178 teachers and 437 courses from the official site.",
+    tags: ["React", "Express", "MongoDB", "PDF Export"],
+    links: [
+      { label: "Live Demo", href: "https://puc-cover.vercel.app" },
+      { label: "Code", href: "https://github.com/ShaharabiTuhin/puc-cover" },
+    ],
+    preview: "https://s0.wp.com/mshots/v1/https%3A%2F%2Fpuc-cover.vercel.app?w=900",
+  },
+  {
+    name: "USTC Cover Page Generator",
+    period: "2026",
+    desc: "The same generator for USTC students: 4 cover types, Classic + Premium templates, live A4 preview, PDF/JPG export and merge, guest mode, saved covers and an admin panel — 48 teachers, 588 courses, 10 departments.",
+    tags: ["React", "Express", "MongoDB", "PDF Export"],
+    links: [
+      { label: "Live Demo", href: "https://ustccover.vercel.app" },
+      { label: "Code", href: "https://github.com/ShaharabiTuhin/ustc-cover" },
+    ],
+    preview: "https://s0.wp.com/mshots/v1/https%3A%2F%2Fustccover.vercel.app?w=900",
+  },
+  {
+    name: "DermaScan AI — Skin Lesion Screening",
+    period: "Dec 2026",
+    desc: "Preliminary skin-lesion screening web app: a Hugging Face Vision Transformer scores 7 HAM10000 categories, with honest-ML design (limitations surfaced, never hidden), 3-layer upload validation, in-memory processing and rate limiting.",
+    tags: ["Flask", "Vision Transformer", "Hugging Face", "Python"],
+    links: [{ label: "Code", href: "https://github.com/ShaharabiTuhin/dermascan-ai" }],
+  },
+  {
     name: "Generative AI ChatBot",
     period: "Jan 2026 – Apr 2026",
     desc: "A document-aware healthcare chatbot with retrieval, OCR and a FastAPI backend — ask questions over your own documents and get grounded answers.",
     tags: ["RAG", "OCR", "FastAPI", "FAISS", "LangChain", "LangSmith"],
     links: [{ label: "Code", href: "https://github.com/ShaharabiTuhin/Ai-Ml-ChatBot" }],
+  },
+  {
+    name: "Graph Algorithm Visualizer",
+    period: "Nov 2026",
+    desc: "Interactive BFS/DFS visualizer: draw a graph with the mouse, then step through the traversal with a live queue/stack, visit order, and a plain-English explanation of every step. Zero dependencies, unit-tested.",
+    tags: ["JavaScript", "HTML5 Canvas", "BFS/DFS", "Algorithms"],
+    links: [{ label: "Code", href: "https://github.com/ShaharabiTuhin/graph-algorithm-visualizer" }],
   },
   {
     name: "ZeroG Ignis — NASA Space Apps",
@@ -170,15 +215,18 @@ export const projects = [
       { label: "Live Demo", href: "https://zerog-ignis.vercel.app/" },
       { label: "Code", href: "https://github.com/ShaharabiTuhin/ZeroG-Ignis" },
     ],
+    preview: "https://s0.wp.com/mshots/v1/https%3A%2F%2Fzerog-ignis.vercel.app?w=900",
   },
   {
-    name: "CureSphere AI",
-    period: "Jun 2025 – Dec 2025",
-    desc: "AI-powered virtual healthcare solution: AI-based home medical treatment, diagnostics, doctor consultation & pharmacy ecosystem in one platform.",
-    tags: ["Healthcare", "AI", "Ecosystem"],
-    // No public GitHub repo found for CureSphere (checked Nov 2026).
-    // Create/publish the repo, then add: links: [{ label: "Code", href: "https://github.com/ShaharabiTuhin/..." }]
-    links: [] as { label: string; href: string }[],
+    name: "Deadlock Detection Simulator",
+    period: "2025",
+    desc: "Operating-system deadlock detection simulator with a live web demo — visualises resource allocation and deadlock states.",
+    tags: ["Operating Systems", "JavaScript", "Live Demo"],
+    links: [
+      { label: "Live Demo", href: "https://deadlock-os.netlify.app/" },
+      { label: "Code", href: "https://github.com/ShaharabiTuhin/Deadlock-Detection-Simulator" },
+    ],
+    preview: "https://s0.wp.com/mshots/v1/https%3A%2F%2Fdeadlock-os.netlify.app?w=900",
   },
   {
     name: "Smart Transit — OOP Project",
@@ -186,20 +234,6 @@ export const projects = [
     desc: "A futuristic transport management system built with C++ and OOP principles. Won 1st Runner-up at the Bangabandhu Innovation Fair 2024 project showcasing.",
     tags: ["C++", "OOP", "Award-winning"],
     links: [{ label: "Code", href: "https://github.com/ShaharabiTuhin/Smart_Transit" }],
-  },
-  {
-    name: "Employee Management System (EMS)",
-    period: "Feb 2024 – May 2024",
-    desc: "Employee records system built on a Linked List data structure — add, search, update and delete with manual memory management.",
-    tags: ["Data Structures", "Linked List", "C++"],
-    links: [{ label: "Code", href: "https://github.com/ShaharabiTuhin/Data_Structure_EMS" }],
-  },
-  {
-    name: "The N-Queen Game",
-    period: "Aug 2024 – Dec 2024",
-    desc: "An interactive game built around the classic N-Queen backtracking algorithm, turning an algorithms-course problem into something you can play.",
-    tags: ["Algorithms", "Backtracking"],
-    links: [{ label: "Code", href: "https://github.com/ShaharabiTuhin/N-Queen-Algorithm-Iterative-Game" }],
   },
 ];
 
@@ -226,21 +260,13 @@ export const skillGroups = [
     items: ["React.js", "Next.js", "JavaScript", "TypeScript", "HTML5", "CSS3", "Tailwind CSS", "Framer Motion", "Vite"],
   },
   { title: "Backend & DB", items: ["Node.js", "Express.js", "MongoDB", "Mongoose", "FastAPI", "Flask", "REST API"] },
-  { title: "Design", items: ["UI/UX Design", "Figma", "Graphics Design"] },
+  { title: "Design", items: ["UI/UX Design", "Figma", "Adobe Illustrator", "Graphics Design", "Logo Design"] },
+  { title: "IT Support & Operations", span: "md:col-span-2", items: ["LAN/WAN Networking", "VLAN", "DHCP", "DNS", "PABX / IP-PBX", "CCTV & NVR", "Biometric Attendance", "ERP Support", "CAD Support (Gerber, Lectra)", "Active Directory", "Group Policy (GPO)", "Cybersecurity", "Data Backup & Recovery", "L1/L2 Support"] },
   { title: "Languages & Tools", items: ["C", "C++", "Python", "Git", "GitHub", "n8n", "Vercel", "Claude", "OpenAI Codex"] },
 ];
 
 // ---------------- More projects (verified from his GitHub, Nov 2026) ----------------
 export const moreProjects = [
-  {
-    name: "Deadlock Detection Simulator",
-    desc: "Operating-system deadlock detection simulator with a live web demo — visualises resource allocation and deadlock states.",
-    tags: ["Operating Systems", "JavaScript", "Live Demo"],
-    links: [
-      { label: "Live Demo", href: "https://deadlock-os.netlify.app/" },
-      { label: "Code", href: "https://github.com/ShaharabiTuhin/Deadlock-Detection-Simulator" },
-    ],
-  },
   {
     name: "BookStore — MERN Stack",
     desc: "Full-stack book management app: CRUD, table/card views, real-time notifications, glassmorphism UI. React + Vite frontend, Node/Express + MongoDB Atlas backend.",
@@ -272,6 +298,18 @@ export const moreProjects = [
     links: [{ label: "Code", href: "https://github.com/ShaharabiTuhin/Computer_Graphics-Final" }],
   },
   {
+    name: "Employee Management System (EMS)",
+    desc: "Employee records system built on a Linked List data structure — add, search, update and delete with manual memory management.",
+    tags: ["Data Structures", "Linked List", "C++"],
+    links: [{ label: "Code", href: "https://github.com/ShaharabiTuhin/Data_Structure_EMS" }],
+  },
+  {
+    name: "The N-Queen Game",
+    desc: "An interactive game built around the classic N-Queen backtracking algorithm, turning an algorithms-course problem into something you can play.",
+    tags: ["Algorithms", "Backtracking"],
+    links: [{ label: "Code", href: "https://github.com/ShaharabiTuhin/N-Queen-Algorithm-Iterative-Game" }],
+  },
+  {
     name: "IAMS — Institute Management System",
     desc: "First-semester final project in C: institute information system managing admin, student and teacher records.",
     tags: ["C", "File Handling"],
@@ -288,61 +326,85 @@ export const coreCompetencies = [
 // ---------------- Professional experience ----------------
 export const experience = [
   {
+    org: "International Islamic University Chittagong (IIUC)",
+    role: "Undergraduate Teaching Assistant",
+    date: "Aug 2026 – Present",
+    points: [
+      "Teaching Assistant for CSE-4750: Technical Writing & Presentation, Department of CSE, IIUC (Autumn 2026)",
+      "Supporting undergraduate students with technical writing, documentation, and presentation skills",
+    ],
+  },
+  {
     org: "Youth School for Social Entrepreneurs (YSSE) — Virtual",
     role: "Marketing & PR Department",
     date: "Mar 2023 – Nov 2024",
     points: [
-      "Associate (Mar 2023 – Nov 2024) — Associate of the Month, June 2024",
-      "Jr. Associate — Best Contributor of the Month, January 2024",
-      "Management Trainee — Management Trainee of the Month, October 2023",
-      "Intern — Intern of the Month, May; Best Intern of the MPR Department, 8th Batch; received a Recommendation Letter from the President",
+      "Associate (May 2024 – Nov 2024) — Associate of the Month, June 2024",
+      "Jr. Associate (Dec 2023 – May 2024) — Best Contributor of the Month, January 2024",
+      "Management Trainee (Aug 2023 – Dec 2023) — Management Trainee of the Month, October 2023",
+      "Intern (Mar 2023 – Aug 2023) — Intern of the Month, May; Best Intern of the MPR Department, 8th Batch; received a Recommendation Letter from the President",
+      "Also completed a 4-month virtual internship in AI/ML with project-based experience",
     ],
   },
 ];
 
 // ---------------- Leadership (old site showed only 4 of 11) ----------------
 export const leadership = [
-  { org: "IEEE Computational Intelligence Society, IIUC Student Branch Chapter", role: "Founding Chairperson", date: "Jul 2026 – Present" },
-  { org: "IEEE Computer Society, IIUC Student Branch Chapter", role: "Vice-Chairperson (Technical)", date: "Sep 2024 – Present", note: "Decision-making responsibilities and leading my team. Previously General Secretary." },
-  { org: "IEEE IIUC Student Branch", role: "Vice-Chairperson (Admin)", date: "Nov 2024 – Present" },
-  { org: "Hult Prize at IIUC", role: "Head of IT & Media", date: "Jul 2025 – Present" },
-  { org: "IEEE Computer Society Bangladesh Chapter Secretariat", role: "Research Team Coordinator", date: "Jun 2025 – Jan 2026" },
-  { org: "IIUC Developers & Entrepreneurs Society (IIUC DES)", role: "Operation and Organising Secretary", date: "Dec 2025 – Present" },
-  { org: "IIUC Cyber Security Club", role: "Public Relation Secretary", date: "Jun 2026 – Present" },
-  { org: "IIUC Competitive Programming Society (IIUC CPS)", role: "Creative & UI/UX Designer", date: "Feb 2024 – Present" },
-  { org: "IEEE Robotics and Automation Society, IIUC Student Branch Chapter", role: "Assistant Graphics Designer", date: "Aug 2023 – Aug 2024" },
-  { org: "Bangladesh National Cadet Corps (BNCC)", role: "Cadet", date: "Jul 2019 – Aug 2021", note: "Two years of military training, including a flotilla camping exercise." },
+  { org: "IEEE Computational Intelligence Society, IIUC Student Branch Chapter", role: "Founding Chairperson", date: "Jul 2026 – Present", note: "Chapter officially established 1 July 2026." },
+  { org: "IEEE Computer Society, IIUC Student Branch Chapter", role: "Vice Chairperson (Technical)", date: "Jul 2023 – Present", note: "Earlier: Assistant Graphic Designer → Lead Graphic Designer → General Secretary." },
+  { org: "IEEE IIUC Student Branch", role: "Vice Chairperson (Admin)", date: "Nov 2024 – Present", note: "Earlier: Membership Executive → Webmaster." },
+  { org: "IEEE Computer Society Bangladesh Chapter Secretariat", role: "Research Team Coordinator", date: "May 2025 – Mar 2026" },
+  { org: "IEEE Global Roles", role: "IEEEXtreme Proctor · IEEE Day Global Ambassador", date: "2026" },
+  { org: "Hult Prize at IIUC", role: "Head of IT & Media", date: "Oct 2025 – Present", note: "Earlier: Head of Creative & Design Department." },
+  { org: "IIUC Cyber Security Club", role: "Public Relations Secretary", date: "May 2026 – Present" },
+  { org: "IIUC Developers & Entrepreneurs Society (IIUC DES)", role: "Operation and Organising Secretary", date: "Jan 2026 – Present" },
+  { org: "IIUC Competitive Programming Society (IIUC CPS)", role: "Creative & UI/UX Designer", date: "Feb 2024 – Present", note: "Earlier: Assistant Design Secretary → Assistant Creative & UI/UX Designer." },
+  { org: "IEEE Robotics and Automation Society, IIUC Student Branch Chapter", role: "Graphic Designer", date: "Aug 2023 – Sep 2024" },
+  { org: "Bangladesh National Cadet Corps (BNCC)", role: "Cadet, Naval Wing", date: "Jul 2019 – Aug 2021", note: "Two years of military training, including a flotilla camping exercise." },
+  { org: "Ek Takay Shikkha", role: "Volunteer", date: "Feb 2019 – Aug 2021" },
 ];
 
 // ---------------- Certifications (MISSING in old site) ----------------
 // ⚠️ Verify the exact issuer wording of the first three on your certificates before publishing.
 export const certifications = [
   "EDGE (Enhancing Digital Government and Economy) Program — Machine Learning & UX Design, ICT Division / Bangladesh Computer Council",
-  "Learn AI, ML & Generative AI with Experts — 12-week course completion certificate",
-  "Virtual Internship in AI/ML — 4 months of project-based experience, YSSE",
+  "Complete Research Training: From Zero to Publication — Bangladesh Advanced Research Training Center (BARTC), Aug 2025",
+  "Learn AI, ML & Generative AI with Experts — IEEE CS IIUC SBC, 2024 (89.50%, 100% attendance)",
+  "Machine Learning with Python",
+  "Communication Secrets",
   "AI+ Prompt Engineer™ (Level 1) — AI CERTs™",
   "Galactic Problem Solver Certificate — 2024 NASA International Space Apps Challenge",
   "Certified Researcher — CITI Program (Data or Specimens Only Research)",
-  "Data Annotator Certificate (Image & Text) — Dept. of CSE, IIUC (DATA THON)",
+  "Data Annotator Certificate (Image & Text) — INTRA-UNI DATATHON, Dept. of CSE, IIUC",
+  "Marketing & Public Relations Virtual Internship — YSSE (4 months)",
   "Milestone Achievement Certificate — Revenue to Rewards Program, Banglalink App",
   "Leadership and Management Mastery Certificate — LEAD Academy",
   "Volunteerism: Connect, Engage & Develop Certificate — LEAD Academy",
+  "Certificate in Computer Application — National Youth Training Academy (NYTA), Dhaka, 2019",
+  "Competitive Programming Bootcamp, Autumn 2023 — IIUC Competitive Programming Society",
+  "AgentX AI Prompting Competition Organiser — NetCom Learning Bangladesh",
+  "Core Organiser, IEEE EPIC 2026 — IEEE IIUC Student Branch",
 ];
 
 // ---------------- Achievements (MISSING in old site) ----------------
 export const achievements = [
-  { title: "2nd Runner-up", detail: "Team entry, Ideathon Season 1 — organised by Chittagong Live" },
+  { title: "Best IEEE CS BDC Secretariat Volunteer Award 2025", detail: "IEEE Computer Society Bangladesh Chapter Annual General Meeting" },
+  { title: "Best Executive Award", detail: "IEEE IIUC Student Branch Annual General Meeting" },
+  { title: "Best Performer Award", detail: "RoverX Event, IEEE IIUC Student Branch" },
   { title: "1st Runner-up", detail: "“Smart Transit” Project Showcasing, Bangabandhu Innovation Fair 2024" },
-  { title: "1st Runner-up", detail: "IIUC Cyber Security Club Blog Writing Contest 2025" },
-  { title: "Champion", detail: "On-site team Competitive Programming contest organised by IIUC CPS" },
-  { title: "Merit Award", detail: "Writing Competition organised by Hikmah, 2025" },
-  { title: "Best Volunteer Award", detail: "RoverX Event, organised by IEEE IIUC Student Branch" },
-  { title: "Best C++ Project Award", detail: "Object Oriented Programming academic course" },
+  { title: "2nd Runner-up (Team)", detail: "Chatgaiya Idea Contest Season 1, Chittagong Live — among 403 teams" },
+  { title: "Champion", detail: "On-site Team Competitive Programming Contest, IIUC CPS" },
+  { title: "1st Runner-up", detail: "Blog Writing Contest 2025, IIUC Cyber Security Club" },
+  { title: "1st Runner-up", detail: "SecWrite Contest 2026, IIUC CSC" },
+  { title: "Merit Award", detail: "Writing Competition, Hikmah, 2025" },
+  { title: "Best C++ Project Award", detail: "Object Oriented Programming course" },
+  { title: "ISSB Participant (Twice)", detail: "Bangladesh Armed Forces officer selection — cleared preliminary screening both times" },
 ];
 
 // References: NAMES + TITLES ONLY on a public website.
 // ❌ Never publish referees' phone numbers or your date of birth on the open web.
 export const references = [
   { name: "Prof. Mohammed Shamsul Alam", title: "Professor, Dept. of CSE, IIUC" },
+  { name: "Jamil As-Ad", title: "Assistant Professor, Dept. of CSE, IIUC" },
   { name: "Rayhanuzzaman", title: "Lecturer, Dept. of CSE, IIUC" },
 ];

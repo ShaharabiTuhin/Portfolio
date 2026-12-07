@@ -21,8 +21,8 @@ export const profile = {
     "I'm interested in AI engineering and machine learning research, with three published papers and more research in progress. I've built and led several AI projects — from a healthcare chatbot to edge-device diagnostic tools — and I enjoy turning research ideas into working systems. Experienced in leading teams & managing projects end to end.",
   location: "Agrabad Access Road, Chattogram, Bangladesh",
   // Photo: the conference photo you provided (IEEE event, Vice Chairperson badge).
-  // File lives at public/profile.jpg — replace that file to change the photo.
-  photo: "/profile.jpg",
+  // File lives at public/profile.webp — replace that file to change the photo.
+  photo: "/profile.webp",
   photoAlt: "Gazi Shaharabi Anwar Tuhin at an IEEE conference, 2026",
   email: "shaharabituhin@gmail.com",
   website: "https://www.stuhin.tech",

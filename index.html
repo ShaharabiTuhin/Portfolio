@@ -264,6 +264,13 @@ details.det>summary:hover{border-color:var(--teal2);background:var(--paler)}
   cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
   -webkit-tap-highlight-color:transparent;overflow:hidden}
 .id-card:active{cursor:grabbing}
+/* perf: backdrop blur on a moving card forces a full repaint every frame -> lag.
+   While swinging/dragging, swap to a near-opaque tint (looks the same in motion). */
+.id-card.moving{backdrop-filter:none;-webkit-backdrop-filter:none;
+  background:linear-gradient(165deg,rgba(244,250,251,.94) 0%,rgba(226,240,242,.92) 55%,rgba(214,233,236,.94) 100%)}
+html[data-theme="dark"] .id-card.moving{
+  background:linear-gradient(165deg,rgba(24,74,86,.94) 0%,rgba(11,48,58,.93) 55%,rgba(7,36,44,.95) 100%)}
+
 .id-card::before{content:"";position:absolute;top:9px;left:50%;width:52px;height:11px;margin-left:-26px;
   border-radius:6px;background:var(--id-slot);box-shadow:var(--id-slot-shadow);z-index:2}
 .id-card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;
@@ -1756,7 +1763,10 @@ html.cursor-glow body::after{opacity:1}
     paths.re.setAttribute('stroke-width',(27*thin).toFixed(1));
     clip.style.transform='translate('+cx+'px,'+(cy-4)+'px) rotate('+deg+'deg)';
     card.style.transform='translate('+(cx-geo.cardW/2)+'px,'+(cy+34)+'px) rotate('+deg+'deg) rotateY('+tiltY.toFixed(2)+'deg)';
-    card.style.setProperty('--sheen',(-130+Math.max(-1,Math.min(1,omega*0.55))*130)+'%');
+    var sheen=Math.round(-130+Math.max(-1,Math.min(1,omega*0.55))*130);
+    if(sheen!==render._sheen){render._sheen=sheen;card.style.setProperty('--sheen',sheen+'%');}
+    var moving=dragging||Math.abs(omega)>0.25||Math.abs(stretchV)>40;
+    if(moving!==render._moving){render._moving=moving;card.classList.toggle('moving',moving);}
     var shX=cx-120+Math.sin(theta)*46, shY=cy+34+geo.cardH+14;
     var shScale=1-Math.min(0.35,Math.abs(theta)*0.35)-Math.min(0.18,stretch/700);
     shadow.style.transform='translate('+shX+'px,'+shY+'px) scaleX('+shScale+')';

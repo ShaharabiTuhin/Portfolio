@@ -20,3 +20,19 @@ The chat tries `/api/chat` first, then falls back to a local assistant.
 - 2026-12-29: Full redesign (deep teal, glass, dark default) + references,
   floating scroll button, AI chat, mobile/tablet/desktop verified.
   Every update must include a README edit.
+- 2026-12-30: Reel bundle (safe subset) — theme-toggle squash + icon spin,
+  nav pill glide with scrollspy active link, count-up hero stats (6/18/11+/17),
+  pop-in + stagger reveal for headings/project/skill/education cards,
+  heading line-draw, subtle light sweep on primary buttons, preview-image
+  skeleton shimmer handoff, async image decoding, Download Resume success
+  feedback. All respect `prefers-reduced-motion`; reveal is JS-added so the
+  page stays fully visible without JS. Skipped on purpose: magnetic button /
+  tilt / glitch / confetti / liquid heart (glass backdrop-blur repaint cost
+  and professional tone), Redis/load balancer/circuit breaker/Brotli/CAPTCHA
+  (static single file on Vercel — host handles compression).
+  `resume.pdf` is byte-identical to the 2026-12-29 ZIP.
+  This ZIP (`portfolio-reel-bundle-2026-12-30.zip`) supersedes
+  `portfolio-newcv-smooth-2026-12-29.zip`. Deploy blocker unchanged: the repo
+  is a Next.js app, so Vercel must serve this static file from the repo root
+  (`vercel.json` framework null / outputDirectory ".", or Framework Preset
+  "Other" with output ".") before stuhin.tech shows this version.

@@ -36,3 +36,11 @@ The chat tries `/api/chat` first, then falls back to a local assistant.
   is a Next.js app, so Vercel must serve this static file from the repo root
   (`vercel.json` framework null / outputDirectory ".", or Framework Preset
   "Other" with output ".") before stuhin.tech shows this version.
+- 2026-12-31: Live-link update — Ei Bhai card now links the live demo
+  (https://eivhai.vercel.app, was "Launching soon") and DermaScan AI gained
+  its Live link (https://dermascan-ai-ten.vercel.app) beside Code. Verified
+  HTTP 200 the same day: TechShop, DermaScan, Ei Bhai demo, AI ChatBot
+  (https://ai-ml-chat-bot.vercel.app), PUC Cover, USTC Cover, Graph
+  Visualizer, Deadlock Simulator, N-Queen, ZeroG Ignis, stuhin.tech.
+  CNG Wala (https://cng-wala-kappa.vercel.app) also verified 200 but has no
+  card on this page yet — add one only on request. No other content changed.

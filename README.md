@@ -57,3 +57,12 @@ The chat tries `/api/chat` first, then falls back to a local assistant.
   /Frontend/index.html), DermaScan, CNG Wala + repo, Graph Visualizer,
   Deadlock, N-Queen, ZeroG Ignis, stuhin.tech. Design, font, animations,
   loading/ID-card and resume.pdf unchanged (same-to-same rule).
+- 2026-12-31 (previews): All 11 project cards now show a fresh screenshot of
+  the current live site (captured 2026-12-31, embedded as JPEG data URIs,
+  auto-scroll pan + hover/touch pause kept). Ei Bhai, DermaScan AI and
+  CNG Wala previously had text panels only — they now have browser-bar +
+  live screenshot previews like the other cards. The 8 older screenshots
+  (TechShop BD, PUC/USTC covers, AI ChatBot, Graph Visualizer, Deadlock,
+  N-Queen, ZeroG Ignis) were re-captured from the live sites so they match
+  the current design. No design/content otherwise changed; resume.pdf
+  untouched.

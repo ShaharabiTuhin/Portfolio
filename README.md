@@ -44,3 +44,16 @@ The chat tries `/api/chat` first, then falls back to a local assistant.
   Visualizer, Deadlock Simulator, N-Queen, ZeroG Ignis, stuhin.tech.
   CNG Wala (https://cng-wala-kappa.vercel.app) also verified 200 but has no
   card on this page yet — add one only on request. No other content changed.
+- 2026-12-31 (full update): Added CNG Wala card (সিএনজি ওয়ালা,
+  https://cng-wala-kappa.vercel.app + Code github.com/ShaharabiTuhin/cng-wala);
+  Ei Bhai card gained Code link (github.com/ShaharabiTuhin/restaurant-qr-ordering)
+  and "Flagship · Live demo" label; TechShop BD gained Code link
+  (github.com/ShaharabiTuhin/techshop). Live count corrected Eight → Eleven
+  (section intro + AI-chat knowledge), project stat 18 → 19, chat knowledge
+  no longer says Ei Bhai is "launching soon" and now lists DermaScan + CNG Wala.
+  Footer developer line now links Portfolio / GitHub / LinkedIn (no phone).
+  All project Live/Code URLs re-verified HTTP 200 on 2026-12-31: Ei Bhai demo
+  + repo, TechShop + repo, PUC/USTC covers, AI ChatBot (redirects to
+  /Frontend/index.html), DermaScan, CNG Wala + repo, Graph Visualizer,
+  Deadlock, N-Queen, ZeroG Ignis, stuhin.tech. Design, font, animations,
+  loading/ID-card and resume.pdf unchanged (same-to-same rule).

@@ -66,3 +66,15 @@ The chat tries `/api/chat` first, then falls back to a local assistant.
   N-Queen, ZeroG Ignis) were re-captured from the live sites so they match
   the current design. No design/content otherwise changed; resume.pdf
   untouched.
+- 2027-01-02: Education results temporarily hidden at owner's request —
+  the click-to-reveal result buttons (and the values) were removed from
+  the markup, so clicking shows nothing; the reveal CSS/JS stays in place,
+  so restoring the previous buttons (see prior commit) re-enables it
+  exactly as before. DermaScan AI, Graph Algorithm Visualizer, Deadlock
+  Detection Simulator and The N-Queen Game moved from the main project
+  grid into "More projects" (9 → 13; cards unchanged, previews/links
+  kept). Added Lead Researcher — Reasoning Matrix Research Lab (RMRL),
+  Jan 2027 – Present, to Professional Experience (now 3 roles), About,
+  hero role rotation and AI-chat knowledge. Footer year → 2027.
+  `resume.pdf` untouched (same-to-same rule) — note it still contains
+  the results, so replace it separately if they must be hidden there too.
